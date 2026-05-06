@@ -165,7 +165,14 @@ READ_LOCK_STATUS   = TRUE
   # Video support
   #
   INF OvmfPkg/QemuRamfbDxe/QemuRamfbDxe.inf
-  INF OvmfPkg/VirtioGpuDxe/VirtioGpu.inf
+  # Atrium patch: VirtioGpuDxe disabled. The driver binds unconditionally
+  # to any virtio-gpu PCI device including the GL/venus variant, where
+  # its RESOURCE_CREATE_2D + SET_SCANOUT sequence trips virglrenderer's
+  # NO_VIRGL mode and hangs the firmware before kernel handoff. With
+  # this driver out of the firmware volume, EDK2 ignores virtio-gpu
+  # entirely; bochs-display (or virtio-gpu without GL) provides the
+  # boot framebuffer via QemuRamfbDxe / native handlers.
+  # INF OvmfPkg/VirtioGpuDxe/VirtioGpu.inf
   INF OvmfPkg/PlatformDxe/Platform.inf
 
   #

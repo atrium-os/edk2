@@ -554,7 +554,8 @@
   # Video support
   #
   OvmfPkg/QemuRamfbDxe/QemuRamfbDxe.inf
-  OvmfPkg/VirtioGpuDxe/VirtioGpu.inf
+  # Atrium patch: VirtioGpuDxe disabled (see ArmVirtQemuFvMain.fdf.inc).
+  # OvmfPkg/VirtioGpuDxe/VirtioGpu.inf
   OvmfPkg/PlatformDxe/Platform.inf
 
   #
